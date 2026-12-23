@@ -6,24 +6,34 @@ on:
   workflow_dispatch:
 
 env:
+  # Runner OS is pinned to ubuntu-24.04 (the documented, tested target);
+  # "ubuntu-latest" is now 26.04 and may break the Android toolchain.
   # python-for-android "master" supports host Python up to 3.12.
   # Do NOT use 3.13+ here; that only works with p4a "develop".
   PYTHON_VERSION: "3.11"
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       - name: Logic tests
+        if: hashFiles('tests/test_logic.py') != ''
         run: FORCE_FAKE_KIVY=1 python tests/test_logic.py
+
+      - name: Check required files
+        run: |
+          for f in main.py buildozer.spec assets/icon.png assets/icon_foreground.png assets/icon_background.png assets/presplash.png; do
+            if [ -f "$f" ]; then echo "found   $f"; else echo "MISSING $f"; missing=1; fi
+          done
+          exit ${missing:-0}
 
   build:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -40,7 +50,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip autoconf libtool pkg-config \
-            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake \
+            zlib1g-dev libncurses-dev libtinfo6 cmake \
             libffi-dev libssl-dev automake autopoint gettext libltdl-dev
 
       - name: Cache Buildozer
