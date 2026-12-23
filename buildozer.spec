@@ -10,11 +10,11 @@ version = 0.1
 # Stable combination: python-for-android "master" + Kivy 2.3.0
 requirements = python3,kivy==2.3.0
 
-# Icons and splash live in ./assets
-icon.filename = %(source.dir)s/assets/icon.png
-icon.adaptive_foreground.filename = %(source.dir)s/assets/icon_foreground.png
-icon.adaptive_background.filename = %(source.dir)s/assets/icon_background.png
-presplash.filename = %(source.dir)s/assets/presplash.png
+# Icon and splash images sit next to main.py (repo top level)
+icon.filename = %(source.dir)s/icon.png
+icon.adaptive_foreground.filename = %(source.dir)s/icon_foreground.png
+icon.adaptive_background.filename = %(source.dir)s/icon_background.png
+presplash.filename = %(source.dir)s/presplash.png
 # Matches the cream splash image so there are no black borders
 android.presplash_color = #F6F4F1
 
