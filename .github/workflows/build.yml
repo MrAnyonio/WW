@@ -26,7 +26,7 @@ jobs:
 
       - name: Check required files
         run: |
-          for f in main.py buildozer.spec assets/icon.png assets/icon_foreground.png assets/icon_background.png assets/presplash.png; do
+          for f in main.py buildozer.spec icon.png icon_foreground.png icon_background.png presplash.png; do
             if [ -f "$f" ]; then echo "found   $f"; else echo "MISSING $f"; missing=1; fi
           done
           exit ${missing:-0}
